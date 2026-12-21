@@ -1,0 +1,106 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Andale Mono", monospace;
+    background: linear-gradient(135deg, #91a5ff 0%, #c080ff 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.calculator {
+    background: #000000;
+    border-radius: 2px;
+    padding: 30px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.calculator h1 {
+    text-align: center;
+    color: #91a5ff;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    text-align: center;
+    display: block;
+    margin-bottom: 6px;
+    color: #c080ff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #aebdff;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #c080ff;
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #ffffff;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    word-break: break-all;
+}
+
+.result.error {
+    background: #ffe6e6;
+    color: #c0392b;
+}
+
+.result.success {
+    background: #e6ffe6;
+    color: #27ae60;
+}
