@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Библиотека — Список книг</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="actions">
+        <h1>Список книг (<span id="count">0</span>/50)</h1>
+        <div>
+            <a href="/add.html"><button>+ Добавить книгу</button></a>
+            <a href="/docs" target="_blank"><button>Swagger UI</button></a>
+        </div>
+    </div>
+    <table>
+        <thead>
+            <tr><th>Name (Название)</th><th>Author (Автор)</th></tr>
+        </thead>
+        <tbody id="bookList"></tbody>
+    </table>
+
+    <script>
+        fetch('/api/books')
+            .then(r => r.json())
+            .then(books => {
+                document.getElementById('count').textContent = books.length;
+                const tbody = document.getElementById('bookList');
+                books.forEach(b => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td>${b.name}</td><td>${b.author}</td>`;
+                    tr.onclick = () => location.href = `/detail.html?id=${b.id}`;
+                    tbody.appendChild(tr);
+                });
+            });
+    </script>
+</body>
+</html>

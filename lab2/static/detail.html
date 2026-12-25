@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Детали книги</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Информация о книге</h1>
+    <label>Name:</label><input type="text" id="name">
+    <label>Author:</label><input type="text" id="author">
+    <label>Description:</label><textarea id="description" rows="5"></textarea>
+    <button onclick="updateBook()">Обновить (PUT)</button>
+    <button onclick="deleteBook()" style="color:red;">Удалить (DELETE)</button>
+    <a href="/index.html"><button type="button">К списку</button></a>
+
+    <script>
+        const id = new URLSearchParams(location.search).get('id');
+
+        fetch(`/api/books/${id}`)
+            .then(r => r.json())
+            .then(b => {
+                document.getElementById('name').value = b.name;
+                document.getElementById('author').value = b.author;
+                document.getElementById('description').value = b.description || '';
+            });
+
+        async function updateBook() {
+            await fetch(`/api/books/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: document.getElementById('name').value,
+                    author: document.getElementById('author').value,
+                    description: document.getElementById('description').value
+                })
+            });
+            alert('Обновлено!');
+        }
+
+        async function deleteBook() {
+            await fetch(`/api/books/${id}`, { method: 'DELETE' });
+            location.href = '/index.html';
+        }
+    </script>
+</body>
+</html>

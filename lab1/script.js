@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => { // выполнем основной код после того, когда документ полностью загрузится
-    // достаём все неободиые элементы через id
+    // достаём все необходимые элементы через id
     const num1Input = document.getElementById('num1');
     const num2Input = document.getElementById('num2');
     const operationSelect = document.getElementById('operation');
